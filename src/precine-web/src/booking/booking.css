@@ -1,0 +1,564 @@
+.food-picker { margin:28px 0; border-top:1px solid var(--color-border); padding-top:24px }
+.food-picker h3 { font-size:22px; margin:0 }
+.food-picker>p,.food-details>span,.food-details p { color:var(--color-muted) }
+.food-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin:20px 0 }
+.food-card { background:var(--color-raised); border:1px solid var(--color-border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column }
+.food-card img { width:100%; height:140px; object-fit:cover }
+.food-details { padding:16px; flex:1 }
+.food-details h4 { font-size:20px; margin:8px 0 }
+.food-details p { margin:8px 0; overflow-wrap:anywhere }
+.food-quantity { display:flex; align-items:center; justify-content:center; gap:12px; padding:0 16px 16px }
+.food-quantity .button { min-width:44px; padding:8px }
+.food-quantity input { width:70px; min-height:44px; font:inherit; text-align:center; background:var(--color-bg); color:var(--color-text); border:1px solid var(--color-control-border); border-radius:8px }
+.food-quantity input:focus-visible { outline:3px solid var(--color-accent); outline-offset:3px }
+.food-unavailable .quote-line { align-items:center; flex-wrap:wrap }
+.food-unavailable .button { font-size:16px }
+.promotion-summary { margin-top:24px; padding:12px 16px; border:1px solid var(--color-border); border-radius:8px }
+.receipt-breakdown { margin:24px 0; padding:20px; border:1px solid var(--color-border); border-radius:12px }
+.history-main h1 { font-size:clamp(28px,4vw,44px); margin:12px 0 }
+.history-main h1:focus { outline:none }
+.history-list { display:grid; gap:20px; margin:28px 0 }
+.history-card { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:24px }
+.history-card h2 { font-size:24px; margin:10px 0 }
+.history-card p { color:var(--color-muted); margin:8px 0; overflow-wrap:anywhere }
+.history-card-summary { display:flex; flex-direction:column; align-items:flex-end; gap:12px; flex-shrink:0 }
+.history-card-summary>strong { font-size:24px; color:var(--color-accent) }
+.history-pagination { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap }
+@media(max-width:760px) {
+  .history-card { flex-direction:column; align-items:stretch; padding:20px }
+  .history-card-summary { align-items:stretch }
+  .food-grid { grid-template-columns:1fr }
+  .quote-line { flex-wrap:wrap }
+  .history-pagination { justify-content:center }
+  .history-pagination>span { order:-1; width:100%; text-align:center }
+}
+.symbolic-qr {
+  margin:16px 0;
+}
+.symbolic-qr svg {
+  display:block;
+  width:120px;
+  height:120px;
+}
+.symbolic-qr figcaption {
+  margin-top:8px;
+  font-size:13px;
+  color:var(--color-muted);
+}
+.booking-main {
+  padding-top:32px;
+  padding-bottom:64px
+}
+.booking-heading {
+  display:flex;
+  justify-content:space-between;
+  gap:24px;
+  align-items:center;
+  margin-bottom:24px
+}
+.booking-heading h1 {
+  font-size:clamp(28px,4vw,48px);
+  line-height:1.15;
+  margin:8px 0 12px
+}
+.booking-heading p {
+  color:var(--color-muted)
+}
+.hold-clock {
+  padding:16px 24px;
+  border:1px solid var(--color-accent);
+  border-radius:12px;
+  min-width:210px;
+  display:flex;
+  flex-direction:column;
+  text-align:center
+}
+.hold-clock strong {
+  font-size:32px;
+  font-variant-numeric:tabular-nums;
+  color:var(--color-accent)
+}
+.hold-clock small {
+  font-size:12px;
+  color:var(--color-muted)
+}
+.hold-clock.expired {
+  border-color:var(--color-error)
+}
+.hold-clock.expired strong {
+  color:var(--color-error)
+}
+.booking-gate {
+  padding:32px
+}
+.booking-main>.alert {
+  margin-bottom:16px
+}
+.booking-steps {
+  list-style:none;
+  display:flex;
+  gap:12px;
+  padding:0;
+  margin:24px 0 32px;
+  flex-wrap:wrap
+}
+.booking-steps li {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--color-muted);
+  font-size:14px
+}
+.booking-steps li span {
+  width:28px;
+  height:28px;
+  border:1px solid var(--color-border);
+  border-radius:50%;
+  display:grid;
+  place-items:center
+}
+.booking-steps li[aria-current] {
+  color:var(--color-accent)
+}
+.booking-steps li[aria-current] span {
+  background:var(--color-accent);
+  color:var(--color-bg);
+  border-color:var(--color-accent)
+}
+.booking-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 300px;
+  gap:24px;
+  align-items:start
+}
+.booking-content {
+  min-width:0
+}
+.booking-panel {
+  padding:24px
+}
+.booking-panel h2 {
+  font-size:24px;
+  margin:0 0 16px
+}
+.booking-chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:16px 0
+}
+.booking-showtimes {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:12px
+}
+.booking-showtime {
+  padding:16px;
+  border:1px solid var(--color-control-border);
+  border-radius:8px;
+  display:flex;
+  flex-direction:column;
+  min-height:80px
+}
+.booking-showtime strong {
+  font-size:24px
+}
+.booking-showtime.selected {
+  border-color:var(--color-accent);
+  background:var(--color-raised)
+}
+.booking-showtime span {
+  font-size:14px;
+  color:var(--color-muted)
+}
+.ticket-counts {
+  margin:24px 0;
+  padding:0;
+  border:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px
+}
+.ticket-counts legend {
+  font-weight:600;
+  margin-bottom:12px
+}
+.ticket-counts label {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:var(--color-raised);
+  padding:12px;
+  border-radius:8px;
+  font-size:14px
+}
+.ticket-counts input {
+  font-size:16px;
+  width:64px;
+  min-height:44px;
+  padding:6px 8px;
+  color:var(--color-text);
+  background:var(--color-bg);
+  border:1px solid var(--color-control-border);
+  border-radius:8px
+}
+.booking-section-heading {
+  display:flex;
+  align-items:start;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap
+}
+.live-status {
+  font-size:12px;
+  color:var(--color-success)
+}
+.seat-legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:24px 0;
+  font-size:13px
+}
+.seat-legend span {
+  display:flex;
+  gap:6px;
+  align-items:center
+}
+.seat-legend i {
+  display:inline-block;
+  width:18px;
+  height:18px;
+  border:2px solid var(--color-info);
+  border-radius:4px
+}
+.seat-legend i.vip {
+  border-color:var(--color-warning)
+}
+.seat-legend i.mine {
+  background:var(--color-accent);
+  border-color:var(--color-accent)
+}
+.seat-legend i.unavailable {
+  background:#64748b;
+  border-color:#64748b
+}
+.seatmap-scroll {
+  overflow:auto;
+  padding:4px 4px 16px
+}
+.cinema-screen-label {
+  margin:0 auto 32px;
+  padding:10px;
+  border-top:3px solid var(--color-info);
+  border-radius:50% 50% 0 0;
+  text-align:center;
+  color:var(--color-muted);
+  font-size:12px;
+  letter-spacing:4px;
+  min-width:492px
+}
+.seat-grid {
+  display:grid;
+  grid-template-columns:repeat(10,minmax(44px,1fr));
+  gap:6px;
+  min-width:492px
+}
+.seat {
+  position:relative;
+  min-width:44px;
+  height:44px;
+  border:2px solid var(--color-info);
+  border-radius:8px 8px 4px 4px;
+  background:var(--color-bg);
+  color:var(--color-text);
+  font-size:16px;
+  font-weight:600;
+  padding:0
+}
+.seat.vip {
+  border-color:var(--color-warning)
+}
+.seat.mine {
+  background:var(--color-accent);
+  color:var(--color-bg);
+  border-color:var(--color-accent)
+}
+.seat.unavailable {
+  background:#526176;
+  color:var(--color-text);
+  border-color:#64748b;
+  opacity:1
+}
+.seat:disabled:not(.unavailable) {
+  opacity:.7
+}
+.seat-mark {
+  position:absolute;
+  right:2px;
+  top:-4px;
+  font-size:14px
+}
+.booking-actions {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:24px
+}
+.booking-summary {
+  padding:24px;
+  position:sticky;
+  top:24px
+}
+.booking-summary h2 {
+  font-size:22px;
+  overflow-wrap:anywhere
+}
+.booking-summary dl>div {
+  padding:12px 0;
+  border-top:1px solid var(--color-border)
+}
+.booking-summary dt {
+  font-size:13px;
+  color:var(--color-muted)
+}
+.booking-summary dd {
+  margin:4px 0;
+  overflow-wrap:anywhere
+}
+.booking-summary .button {
+  width:100%;
+  margin:16px 0
+}
+.booking-summary small {
+  display:block;
+  color:var(--color-muted);
+  font-size:12px
+}
+.special-ticket-warning {
+  padding:20px;
+  border-left:3px solid var(--color-warning);
+  background:var(--color-surface);
+  color:var(--color-muted);
+  margin-top:24px;
+  font-size:14px
+}
+.assignment-list {
+  display:flex;
+  flex-direction:column;
+  gap:12px
+}
+.assignment-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:12px;
+  background:var(--color-raised);
+  border-radius:8px
+}
+.assignment-row select {
+  background:var(--color-bg);
+  color:var(--color-text);
+  border:1px solid var(--color-control-border);
+  padding:10px;
+  min-height:44px;
+  border-radius:8px;
+  max-width:65%;
+  font:inherit
+}
+.assignment-row select:focus-visible {
+  outline:3px solid var(--color-accent);
+  outline-offset:3px
+}
+.quote-line {
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  padding:16px 0;
+  border-bottom:1px solid var(--color-border)
+}
+.quote-line small {
+  display:block;
+  color:var(--color-muted);
+  margin-top:4px
+}
+.quote-line>strong {
+  white-space:nowrap
+}
+.quote-total {
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  padding:24px 0;
+  font-size:20px
+}
+.quote-total strong {
+  color:var(--color-accent)
+}
+.demo-payment-info {
+  padding:16px;
+  background:var(--color-raised);
+  border-radius:8px
+}
+.demo-payment-info div {
+  margin:8px 0
+}
+.demo-payment-info dt {
+  font-size:13px;
+  color:var(--color-muted)
+}
+.demo-payment-info dd {
+  margin:4px 0;
+  overflow-wrap:anywhere
+}
+.demo-failure {
+  margin-top:16px
+}
+.receipt-tickets {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+  margin:24px 0
+}
+.receipt {
+  min-width:0;
+  overflow-wrap:anywhere
+}
+.electronic-ticket {
+  padding:24px;
+  border-top:4px solid var(--color-success)
+}
+.ticket-brand {
+  font-size:18px;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  gap:12px
+}
+.ticket-brand span {
+  font-size:10px;
+  color:var(--color-muted);
+  font-weight:400
+}
+.electronic-ticket h3 {
+  font-size:24px;
+  margin:24px 0 8px
+}
+.ticket-seat {
+  display:flex;
+  gap:24px;
+  align-items:center;
+  padding:16px 0;
+  border-top:1px dashed var(--color-border);
+  border-bottom:1px dashed var(--color-border)
+}
+.ticket-seat strong {
+  font-size:40px;
+  color:var(--color-accent)
+}
+.ticket-code {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:16px 0;
+  overflow-wrap:anywhere
+}
+.ticket-code span,.electronic-ticket small {
+  font-size:13px;
+  color:var(--color-muted)
+}
+
+@media(max-width:1000px) {
+  .booking-layout {
+  grid-template-columns:minmax(0,1fr) 250px
+}
+.ticket-counts {
+  grid-template-columns:1fr
+}
+.booking-panel {
+  padding:20px
+}
+.booking-summary {
+  padding:20px
+}
+
+}
+
+@media(max-width:760px) {
+  .booking-heading {
+  align-items:stretch;
+  flex-direction:column;
+  gap:12px
+}
+.hold-clock {
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-width:0;
+  padding:12px 16px
+}
+.hold-clock small {
+  max-width:100px;
+  text-align:right
+}
+.booking-layout {
+  grid-template-columns:1fr
+}
+.booking-layout aside {
+  order:-1
+}
+.booking-summary {
+  position:static
+}
+.booking-summary h2 {
+  margin:12px 0
+}
+.booking-summary dl {
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap
+}
+.booking-summary dl>div {
+  flex:1;
+  min-width:80px
+}
+.booking-summary p {
+  margin:8px 0
+}
+.booking-steps {
+  gap:8px
+}
+.booking-steps li {
+  font-size:12px
+}
+.booking-panel {
+  padding:16px
+}
+.ticket-counts {
+  grid-template-columns:1fr
+}
+.booking-actions .button {
+  flex:1;
+  min-width:140px
+}
+.quote-line {
+  font-size:14px
+}
+.quote-line small {
+  font-size:12px
+}
+.booking-main {
+  padding-top:16px
+}
+.hold-clock strong {
+  font-size:28px
+}
+
+}
+
+.food-input-label { display:block; font-size:16px; text-align:center; margin-bottom:4px }
+.food-quantity { align-items:flex-end }

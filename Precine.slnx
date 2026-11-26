@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Precine.Api/Precine.Api.csproj" />
+    <Project Path="src/Precine.Core/Precine.Core.csproj" />
+    <Project Path="src/Precine.Desktop/Precine.Desktop.csproj" />
+    <Project Path="src/Precine.Infrastructure/Precine.Infrastructure.csproj" />
+  </Folder>
+</Solution>

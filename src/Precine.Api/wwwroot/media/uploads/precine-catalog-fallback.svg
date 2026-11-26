@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Precine — chưa có poster riêng</title>
+  <desc id="desc">Ảnh thay thế trung tính, không phải poster chính thức của bộ phim.</desc>
+  <rect width="600" height="900" fill="#172936"/>
+  <rect x="54" y="54" width="492" height="792" rx="18" fill="none" stroke="#40717a" stroke-width="2"/>
+  <g fill="none" stroke="#67c5c5" stroke-width="10" stroke-linejoin="round">
+    <rect x="190" y="315" width="220" height="150" rx="12"/>
+    <path d="M190 355h220M235 315v150M365 315v150"/>
+    <path d="m280 382 50 30-50 30z" fill="#67c5c5" stroke="none"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, sans-serif">
+    <text x="300" y="560" fill="#f2f7f8" font-size="40" letter-spacing="5">PRECINE</text>
+    <text x="300" y="615" fill="#b3c7cd" font-size="23">Chưa có poster riêng</text>
+    <text x="300" y="660" fill="#8da8b2" font-size="18">Ảnh thay thế</text>
+  </g>
+</svg>

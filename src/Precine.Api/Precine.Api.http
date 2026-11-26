@@ -1,0 +1,19 @@
+@Precine.Api_HostAddress = http://127.0.0.1:5187
+@EmployeeToken = replace-with-login-token
+
+GET {{Precine.Api_HostAddress}}/health/live
+Accept: application/json
+
+###
+GET {{Precine.Api_HostAddress}}/api/v1/reference-data
+Accept: application/json
+
+### Demo admin: first login requires password change
+POST {{Precine.Api_HostAddress}}/api/v1/auth/employees/login
+Content-Type: application/json
+
+{"username":"admin","password":"Admin@123"}
+
+###
+GET {{Precine.Api_HostAddress}}/api/v1/auth/employees/me
+Authorization: Bearer {{EmployeeToken}}

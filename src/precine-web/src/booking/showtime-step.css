@@ -1,0 +1,56 @@
+.showtime-step { background:var(--showtime-bg); color:var(--showtime-text) }
+.page.showtime-step .booking-main { max-width:1180px; margin-inline:auto }
+.showtime-step .booking-layout { display:flex; flex-wrap:wrap; gap:var(--space-6) }
+.showtime-step .booking-content { flex:1 1 620px; min-width:0 }
+.showtime-step .booking-steps li:not(:last-child)::after { content:""; width:20px; height:1px; background:var(--showtime-control-border); margin-left:var(--space-1) }
+.showtime-step .booking-steps li { color:var(--showtime-muted) }
+.showtime-step .booking-steps li[aria-current] { color:var(--showtime-accent); font-weight:700 }
+.showtime-step .booking-steps li[aria-current] span { background:var(--showtime-accent); color:var(--showtime-bg); border-color:var(--showtime-accent) }
+.showtime-step :is(button,a):focus-visible { outline:2px solid var(--showtime-focus); outline-offset:2px }
+.showtime-step__card,.showtime-step__summary { background:var(--showtime-card); border:1px solid var(--showtime-border); border-radius:20px }
+.showtime-step__body { padding:28px; display:flex; flex-direction:column; gap:28px }
+.showtime-step__body h2 { margin:0; font-size:24px; line-height:1.3 }
+.showtime-step__label { margin:0 0 var(--space-3); color:var(--showtime-muted); font-size:12px; font-weight:700; letter-spacing:.08em }
+.showtime-step__dates { display:flex; flex-wrap:wrap; gap:10px }
+.showtime-step__date.button { flex:0 0 92px; width:92px; min-height:90px; padding:var(--space-3) var(--space-2); display:flex; flex-direction:column; gap:0; border-radius:14px; background:var(--showtime-control); border:1px solid var(--showtime-control-border); color:var(--showtime-muted); font-size:12px; font-weight:400 }
+.showtime-step__date strong { color:var(--showtime-text); font-size:26px; font-weight:800; line-height:1.2 }
+.showtime-step__date.button[aria-pressed="true"],.showtime-step__date[aria-pressed="true"] strong { background:var(--showtime-accent); border-color:var(--showtime-accent); color:var(--showtime-bg) }
+.showtime-step__date.button:hover { border-color:var(--showtime-hover) }
+.showtime-step__formats { display:inline-flex; flex-wrap:wrap; max-width:100%; padding:var(--space-1); gap:var(--space-1); background:var(--showtime-bg); border:1px solid var(--showtime-control-border); border-radius:12px }
+.showtime-step__format.button { min-height:44px; padding:var(--space-2) var(--space-6); border:0; border-radius:9px; background:transparent; color:var(--showtime-muted); font-size:14px; font-weight:600 }
+.showtime-step__format.button:hover { color:var(--showtime-text) }
+.showtime-step__format.button[aria-pressed="true"] { background:var(--showtime-segment); color:var(--showtime-text) }
+.showtime-step__showtimes { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr)); gap:var(--space-3) }
+.showtime-step__showtime.button { position:relative; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:10px; padding:16px 18px; border:1.5px solid var(--showtime-control-border); border-radius:14px; background:var(--showtime-control); color:var(--showtime-text); text-align:left }
+.showtime-step__showtime.button:hover { border-color:var(--showtime-hover) }
+.showtime-step__time { font-size:26px; font-weight:800; padding-right:30px; line-height:1.3 }
+.showtime-step__room { display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-2); color:var(--showtime-secondary); font-size:14px; font-weight:400 }
+.showtime-step__room .chip,.showtime-step__summary .chip { display:inline-flex; padding:0 9px; min-height:20px; border:1px solid var(--showtime-tag-border); border-radius:999px; color:var(--showtime-text); background:transparent; font-size:12px; font-weight:700; white-space:nowrap }
+.showtime-step__showtime.button[aria-pressed="true"] { background:var(--showtime-active); border-color:var(--showtime-accent); box-shadow:var(--showtime-selection-ring) }
+.showtime-step__showtime[aria-pressed="true"] .chip { color:var(--showtime-accent); border-color:var(--showtime-accent) }
+.showtime-step__check { position:absolute; right:14px; top:14px; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; color:var(--showtime-bg); background:var(--showtime-accent) }
+.showtime-step__check svg { width:16px; height:16px }
+.showtime-step__footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-4); padding:20px 28px; border-top:1px solid var(--showtime-border) }
+.showtime-step__footer>div { flex:1 1 220px; min-width:0; overflow-wrap:anywhere }
+.showtime-step__footer span { display:block; color:var(--showtime-muted); font-size:12px }
+.showtime-step__footer strong { display:block; font-size:16px }
+.showtime-step__continue.button { width:auto; min-height:52px; padding:var(--space-3) 28px; border-radius:14px; background:var(--showtime-accent); color:var(--showtime-bg); font-size:16px; font-weight:700 }
+.showtime-step__continue.button:hover:enabled { background:var(--showtime-accent); filter:brightness(1.08) }
+.showtime-step__continue:disabled { opacity:.45; cursor:not-allowed }
+.showtime-step__summary { flex:1 1 300px; max-width:360px; min-width:0; padding:var(--space-6); overflow-wrap:anywhere }
+.showtime-step__eyebrow { color:var(--showtime-accent); font-size:12px; font-weight:700; letter-spacing:.08em }
+.showtime-step__summary h2 { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:var(--space-2) 0 var(--space-4); font-size:22px; font-weight:800; line-height:1.3 }
+.showtime-step__summary dl { margin:0 0 var(--space-2) }
+.showtime-step__summary dl>div { display:flex; justify-content:space-between; gap:var(--space-3); border-top:1px solid var(--showtime-border); padding:14px 0; font-size:14px }
+.showtime-step__summary dt { color:var(--showtime-muted) }
+.showtime-step__summary dd { margin:0; text-align:right; font-weight:600 }
+.showtime-step__summary .showtime-step__muted,.showtime-step__summary small { color:var(--showtime-muted) }
+.showtime-step__summary small { display:block; font-size:12px }
+@media(max-width:760px) {
+  .showtime-step .booking-layout { flex-direction:column; align-items:stretch }
+  .showtime-step .booking-content,.showtime-step__summary { flex:auto }
+  .showtime-step .booking-layout .showtime-step__summary { order:0; max-width:none }
+  .showtime-step__body { padding:var(--space-6) var(--space-4) }
+  .showtime-step__footer { padding:20px var(--space-4) }
+  .showtime-step__continue.button { width:100% }
+}
